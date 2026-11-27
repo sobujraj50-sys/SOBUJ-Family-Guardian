@@ -1,0 +1,38 @@
+# Project Status
+
+**Version:** 0.1.0-phase01 · **Phase:** 01 — Project Foundation
+
+## Verification
+
+| Check | Result |
+|---|---|
+| Source written | Done |
+| Gradle build (`assembleDebug`) | **Not yet run** — the authoring environment had no Android SDK or network |
+| Unit tests (`testDebugUnitTest`) | **Not yet run** — 9 tests written |
+| Instrumented tests | **Not yet run** — 2 tests written |
+| Real-device check | **Pending** |
+
+Phase 01 passes its acceptance gate only after the build and tests above pass on the developer machine.
+
+## Working in Phase 01
+
+- Role preview screen (clearly labeled, in-memory only)
+- Guardian shell: 5-tab bottom navigation, home with empty family state and command-center tiles
+- Family member shell: 5-tab bottom navigation, supervision status card, SOS screen
+- **Call 999** button opens the system dialer (real, permission-free)
+- Theme selection (System / Light / Dark / AMOLED), persisted with DataStore
+- Bengali and English strings; per-app language via system settings on Android 13+
+- Hilt dependency injection, unit-test and UI-test infrastructure
+
+## Planned (labeled in the UI, not functional)
+
+Live map, safe zones, controls, screen time, bedtime, automation, guardian SOS alerts, safety checks,
+schedule, reports, security center. Each shows the phase that will implement it.
+
+## Known limitations
+
+- Gradle wrapper (8.9) is included; the first build downloads Gradle and dependencies (internet needed once).
+- Theme may briefly show the system default on cold start before the stored preference loads.
+- Below Android 13 the language follows the device language only.
+- Dependency versions are a known-compatible set; Android Studio may suggest upgrades — upgrade
+  only after a green build.

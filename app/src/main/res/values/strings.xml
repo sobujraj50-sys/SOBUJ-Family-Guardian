@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SOBUJ Family Guardian</string>
+    <string name="app_tagline">Protect. Connect. Guide.</string>
+
+    <!-- Role preview (development only, replaced by enrollment in Phase 02) -->
+    <string name="role_preview_title">Choose a preview role</string>
+    <string name="role_preview_body">Development preview. From Phase 02 your role will come from secure family enrollment, not from this screen.</string>
+    <string name="role_guardian">Guardian</string>
+    <string name="role_guardian_desc">Family command center and safety overview</string>
+    <string name="role_member">Family member</string>
+    <string name="role_member_desc">Safety tools, schedule and emergency help</string>
+    <string name="preview_banner">Preview mode · No real data</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_map">Map</string>
+    <string name="nav_controls">Controls</string>
+    <string name="nav_alerts">Alerts</string>
+    <string name="nav_settings">Settings</string>
+    <string name="nav_safety">Safety</string>
+    <string name="nav_schedule">Schedule</string>
+    <string name="nav_sos">SOS</string>
+    <string name="nav_profile">Profile</string>
+
+    <!-- Parent home -->
+    <string name="parent_home_subtitle">Family Command Center</string>
+    <string name="section_family_overview">Family overview</string>
+    <string name="family_empty_title">No family members linked</string>
+    <string name="family_empty_body">Secure family enrollment, with explicit confirmation on each device, arrives in Phase 02.</string>
+    <string name="section_command_center">Command center</string>
+
+    <!-- Planned features -->
+    <string name="planned_label">Planned</string>
+    <string name="planned_phase_format">Phase %1$02d</string>
+    <string name="planned_not_available_title">Not available yet</string>
+    <string name="feature_live_map">Live map</string>
+    <string name="feature_controls">Controls</string>
+    <string name="feature_screen_time">Screen time</string>
+    <string name="feature_bedtime">Bedtime</string>
+    <string name="feature_automation">Automation</string>
+    <string name="feature_emergency">Emergency</string>
+    <string name="feature_safe_zones">Safe zones</string>
+    <string name="feature_reports">Reports</string>
+    <string name="feature_security">Security</string>
+    <string name="planned_map_body">Live location appears here only after a family member turns on visible location sharing on their own device.</string>
+    <string name="planned_controls_body">Screen time, bedtime and supported app limits. Every active rule will always be visible on the family member device.</string>
+    <string name="planned_alerts_body">Arrival, departure, battery and SOS alerts will be listed here.</string>
+    <string name="planned_safety_body">One-tap safety check responses and journey check-ins.</string>
+    <string name="planned_schedule_body">School, study and exam schedules shared by your family.</string>
+
+    <!-- Family member -->
+    <string name="member_home_title">Your safety</string>
+    <string name="supervision_status_title">Supervision status: not enrolled</string>
+    <string name="supervision_status_body">This device is not linked to any family and shares no data. Once linked, you will always see here exactly what is shared.</string>
+    <string name="member_open_sos">Open emergency help</string>
+
+    <!-- SOS -->
+    <string name="sos_title">Emergency help</string>
+    <string name="sos_call_999">Call 999</string>
+    <string name="sos_body">Opens your phone dialer with 999, the national emergency service of Bangladesh. You press the call button. No account is needed.</string>
+    <string name="sos_guardian_planned">Sending an SOS alert with your location to your guardian arrives in Phase 07.</string>
+    <string name="sos_no_dialer_title">Could not open the dialer</string>
+    <string name="sos_no_dialer_body">No dialer app was found. Please dial 999 manually.</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_theme">Theme</string>
+    <string name="theme_system">System default</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="theme_amoled">AMOLED black</string>
+    <string name="settings_language">Language</string>
+    <string name="settings_language_body_system">Change the app language (Bengali or English) in system settings.</string>
+    <string name="settings_language_body_device">The app follows your device language (Bengali or English).</string>
+    <string name="settings_language_open">Open language settings</string>
+    <string name="settings_about">About</string>
+    <string name="settings_version_format">Version %1$s</string>
+    <string name="settings_exit_preview">Change preview role</string>
+</resources>

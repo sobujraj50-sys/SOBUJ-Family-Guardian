@@ -1,0 +1,30 @@
+# Gradle / build
+.gradle/
+build/
+**/build/
+local.properties
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Android Studio / IntelliJ
+.idea/
+*.iml
+.navigation/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Secrets — never commit
+google-services.json
+*.jks
+*.keystore
+keystore.properties
+signing.properties
+*.p12
+.env
+service-account*.json
+
+# Logs
+*.log

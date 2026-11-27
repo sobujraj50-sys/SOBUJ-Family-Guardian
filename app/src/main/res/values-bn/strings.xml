@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SOBUJ Family Guardian</string>
+    <string name="app_tagline">সুরক্ষা। সংযোগ। দিকনির্দেশনা।</string>
+
+    <string name="role_preview_title">একটি প্রিভিউ ভূমিকা বেছে নিন</string>
+    <string name="role_preview_body">ডেভেলপমেন্ট প্রিভিউ। Phase 02 থেকে আপনার ভূমিকা নির্ধারিত হবে নিরাপদ ফ্যামিলি এনরোলমেন্ট থেকে, এই স্ক্রিন থেকে নয়।</string>
+    <string name="role_guardian">অভিভাবক</string>
+    <string name="role_guardian_desc">ফ্যামিলি কমান্ড সেন্টার ও নিরাপত্তার সারসংক্ষেপ</string>
+    <string name="role_member">পরিবারের সদস্য</string>
+    <string name="role_member_desc">নিরাপত্তা টুল, সময়সূচি ও জরুরি সহায়তা</string>
+    <string name="preview_banner">প্রিভিউ মোড · কোনো বাস্তব ডেটা নেই</string>
+
+    <string name="nav_home">হোম</string>
+    <string name="nav_map">ম্যাপ</string>
+    <string name="nav_controls">নিয়ন্ত্রণ</string>
+    <string name="nav_alerts">সতর্কতা</string>
+    <string name="nav_settings">সেটিংস</string>
+    <string name="nav_safety">নিরাপত্তা</string>
+    <string name="nav_schedule">সময়সূচি</string>
+    <string name="nav_sos">SOS</string>
+    <string name="nav_profile">প্রোফাইল</string>
+
+    <string name="parent_home_subtitle">ফ্যামিলি কমান্ড সেন্টার</string>
+    <string name="section_family_overview">পরিবারের সারসংক্ষেপ</string>
+    <string name="family_empty_title">কোনো সদস্য যুক্ত নেই</string>
+    <string name="family_empty_body">প্রতিটি ডিভাইসে স্পষ্ট সম্মতিসহ নিরাপদ ফ্যামিলি এনরোলমেন্ট আসবে Phase 02-এ।</string>
+    <string name="section_command_center">কমান্ড সেন্টার</string>
+
+    <string name="planned_label">পরিকল্পিত</string>
+    <string name="planned_phase_format">ধাপ %1$02d</string>
+    <string name="planned_not_available_title">এখনও চালু হয়নি</string>
+    <string name="feature_live_map">লাইভ ম্যাপ</string>
+    <string name="feature_controls">নিয়ন্ত্রণ</string>
+    <string name="feature_screen_time">স্ক্রিন টাইম</string>
+    <string name="feature_bedtime">ঘুমের সময়</string>
+    <string name="feature_automation">অটোমেশন</string>
+    <string name="feature_emergency">জরুরি</string>
+    <string name="feature_safe_zones">নিরাপদ এলাকা</string>
+    <string name="feature_reports">রিপোর্ট</string>
+    <string name="feature_security">নিরাপত্তা</string>
+    <string name="planned_map_body">পরিবারের সদস্য নিজের ডিভাইসে দৃশ্যমান লোকেশন শেয়ারিং চালু করার পরেই এখানে লাইভ লোকেশন দেখা যাবে।</string>
+    <string name="planned_controls_body">স্ক্রিন টাইম, ঘুমের সময় ও সমর্থিত অ্যাপ সীমা। প্রতিটি সক্রিয় নিয়ম সবসময় সদস্যের ডিভাইসে দৃশ্যমান থাকবে।</string>
+    <string name="planned_alerts_body">আগমন, প্রস্থান, ব্যাটারি ও SOS সতর্কতা এখানে দেখা যাবে।</string>
+    <string name="planned_safety_body">এক ট্যাপে নিরাপত্তা চেকের উত্তর ও যাত্রার চেক-ইন।</string>
+    <string name="planned_schedule_body">পরিবারের শেয়ার করা স্কুল, পড়াশোনা ও পরীক্ষার সময়সূচি।</string>
+
+    <string name="member_home_title">আপনার নিরাপত্তা</string>
+    <string name="supervision_status_title">তত্ত্বাবধানের অবস্থা: এনরোল করা হয়নি</string>
+    <string name="supervision_status_body">এই ডিভাইসটি কোনো পরিবারের সঙ্গে যুক্ত নয় এবং কোনো ডেটা শেয়ার করছে না। যুক্ত হলে ঠিক কী শেয়ার হচ্ছে তা সবসময় এখানে দেখতে পাবেন।</string>
+    <string name="member_open_sos">জরুরি সহায়তা খুলুন</string>
+
+    <string name="sos_title">জরুরি সহায়তা</string>
+    <string name="sos_call_999">৯৯৯-এ কল করুন</string>
+    <string name="sos_body">আপনার ফোনের ডায়ালারে বাংলাদেশের জাতীয় জরুরি সেবা ৯৯৯ খুলবে। কল বাটন আপনি নিজে চাপবেন। কোনো অ্যাকাউন্ট লাগবে না।</string>
+    <string name="sos_guardian_planned">লোকেশনসহ অভিভাবকের কাছে SOS সতর্কতা পাঠানো আসবে Phase 07-এ।</string>
+    <string name="sos_no_dialer_title">ডায়ালার খোলা যায়নি</string>
+    <string name="sos_no_dialer_body">কোনো ডায়ালার অ্যাপ পাওয়া যায়নি। অনুগ্রহ করে নিজে ৯৯৯ ডায়াল করুন।</string>
+
+    <string name="settings_title">সেটিংস</string>
+    <string name="settings_theme">থিম</string>
+    <string name="theme_system">সিস্টেম ডিফল্ট</string>
+    <string name="theme_light">লাইট</string>
+    <string name="theme_dark">ডার্ক</string>
+    <string name="theme_amoled">অ্যামোলেড ব্ল্যাক</string>
+    <string name="settings_language">ভাষা</string>
+    <string name="settings_language_body_system">সিস্টেম সেটিংস থেকে অ্যাপের ভাষা (বাংলা বা ইংরেজি) বদলান।</string>
+    <string name="settings_language_body_device">অ্যাপটি ডিভাইসের ভাষা অনুসরণ করে (বাংলা বা ইংরেজি)।</string>
+    <string name="settings_language_open">ভাষার সেটিংস খুলুন</string>
+    <string name="settings_about">সম্পর্কে</string>
+    <string name="settings_version_format">সংস্করণ %1$s</string>
+    <string name="settings_exit_preview">প্রিভিউ ভূমিকা বদলান</string>
+</resources>
