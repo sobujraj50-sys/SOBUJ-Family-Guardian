@@ -15,14 +15,24 @@ and are not configurable:
 - Emergency calling remains reachable at all times, including during any restriction.
 - Data is collected only when a feature needs it, kept for a configurable period, and deletable.
 
-## What Phase 01 collects
+## What the app collects now (Phase 02)
 
-| Data | Where | Purpose |
-|---|---|---|
-| Theme preference (system / light / dark / AMOLED) | On device only (DataStore) | Remember the chosen theme |
+| Data | Where | Who can see it | Purpose |
+|---|---|---|---|
+| Email + password hash | Firebase Authentication | Nobody in the family | Sign-in |
+| Display name | Realtime Database `users/`, `familyMembers/` | You; your family members | Show who is in the family |
+| Family membership and role | Realtime Database | Your family members | Enrollment and authorization |
+| Consent record (version + time) | Realtime Database | Your family members | Proof the member agreed before joining |
+| Invite codes | Realtime Database | Anyone who knows the code | Joining; expire after 12 hours, single use |
+| Theme preference | On device only | Nobody else | Remember the chosen theme |
 
-Nothing else. The preview role is held in memory and discarded when the app closes.
-No data is sent anywhere — Phase 01 has no network permission.
+No location, messages, contacts, photos, camera, microphone, call or app-usage data is collected.
+
+## Consent before joining
+
+The family member device shows, before joining: who invited them, which family, what is shared now,
+what is never shared, and that later features will ask first. Joining requires ticking an explicit
+"I understand and agree" box. The database rules reject a member enrollment without a consent record.
 
 ## Planned data (later phases)
 
@@ -30,7 +40,6 @@ Each item below will be added only with visible status on the family member devi
 
 | Data | Phase | Visibility to family member |
 |---|---|---|
-| Account email, family membership | 02 | Profile screen |
 | Location (live + history) | 03 | Persistent notification + status card |
 | Safe-zone arrival/departure events | 04 | Event list on own device |
 | App usage durations (not content) | 05 | Own usage summary |

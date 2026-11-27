@@ -2,8 +2,9 @@
 
 | Phase | Name | Scope | Status |
 |---|---|---|---|
-| 01 | Project Foundation | Gradle, design system, navigation, dashboard shells, i18n, DI, tests, docs | **Build and unit tests pass (CI) — awaiting real-device check** |
-| 02 | Authentication & Family | Firebase Auth, family groups, roles, expiring invites, QR pairing, security rules | Planned |
+| 01 | Project Foundation | Gradle, design system, navigation, dashboard shells, i18n, DI, tests, docs | **Done** |
+| 02 | Authentication & Family | Firebase Auth, family groups, roles, expiring invites, QR pairing, security rules | **CI green — awaiting real-device check** |
+| 02.2 | Account security | Guardian PIN, biometric lock, email verification, account deletion | Planned |
 | 03 | GPS & Live Map | Foreground location service, MapLibre, stale-location handling, offline sync | Planned |
 | 04 | Geofencing & Journey | Safe zones, arrival/departure, journey timer, late-arrival alerts | Planned |
 | 05 | Parental Control | Screen time, bedtime, supported app restrictions | Planned |

@@ -23,21 +23,46 @@ UI (Compose screens)  →  ViewModel (StateFlow)  →  Repository interface  →
 | A2 | Gradle Kotlin DSL + version catalog (`gradle/libs.versions.toml`) | One place for versions; Android Studio upgrade assistant understands it. |
 | A3 | KSP (not kapt) for Hilt | Faster builds, kapt is in maintenance mode. |
 | A4 | String routes for Navigation Compose | No extra serialization plugin in Phase 01. Can migrate to type-safe routes later. |
-| A5 | Role chosen on a labeled preview screen, kept in memory only | Real roles require authentication (Phase 02). Nothing about the role is persisted. |
+| A5 | ~~Preview role screen~~ → role from server-validated membership (Phase 02) | The client is never trusted to choose its role. |
+| A11 | Realtime Database rules as the only authorization layer (no Cloud Functions) | Cloud Functions need the paid Blaze plan; rules + multi-path writes cover enrollment securely. |
+| A12 | Play services code scanner for QR | No CAMERA permission and no camera code in the app. |
+| A13 | No debug `applicationIdSuffix` | One Firebase Android app registration covers all builds. |
 | A6 | `ACTION_DIAL` for 999, not `ACTION_CALL` | Works with no permission; user confirms the call. Safer and always available. |
 | A7 | Extended semantic colors (warning, emergency) via `CompositionLocal` | Material 3 has no warning/emergency roles. |
 | A8 | Per-app language via `localeConfig` + system settings (Android 13+) | No AppCompat dependency; older Android follows device language. |
 | A9 | `allowBackup=false` and data-extraction rules excluding everything | Family safety data must not leave the device through system backup. |
 | A10 | minSdk 26, target/compile SDK 35 | Covers nearly all active phones in Bangladesh; adaptive icons and modern APIs. |
 
-## Navigation
+## Session and navigation (Phase 02)
+
+`SessionManager` (singleton) combines the Firebase auth state with the user's family membership
+into one `AppState`, which drives the root screen:
 
 ```
-GuardianRoot
-├── RolePreviewScreen            (Phase 01 only)
-├── ParentShell   (bottom nav)   Home · Map · Controls · Alerts · Settings
-└── MemberShell   (bottom nav)   Home · Safety · Schedule · SOS · Profile
+GuardianRoot ── AppState
+├── FirebaseMissing  → FirebaseSetupRequiredScreen (999 still available)
+├── Loading          → LoadingScreen
+├── SignedOut        → AuthScreen (sign in / register / reset)
+├── NeedsFamily      → FamilySetupScreen (create · join by code/QR · consent)
+└── Ready(role)
+    ├── GUARDIAN      → ParentShell   Home · Map · Controls · Alerts · Settings
+    └── FAMILY_MEMBER → MemberShell   Home · Safety · Schedule · SOS · Profile
 ```
+
+The role is read from `familyMembers/{familyId}/{uid}/role`; if a member is removed, the rules deny
+that read and the app returns to family setup.
+
+## Data layer (Phase 02)
+
+| Interface | Firebase implementation | Notes |
+|---|---|---|
+| `AuthRepository` | `FirebaseAuthRepository` | Email/password |
+| `FamilyRepository` | `FirebaseFamilyRepository` | Realtime Database, offline persistence on |
+| `SettingsRepository` | `DataStoreSettingsRepository` | Device-only |
+
+Multi-path `updateChildren` writes make family creation and invite redemption atomic, and the
+security rules validate the whole post-write state. Firebase is optional at build time: the
+google-services plugin is applied only if `app/google-services.json` exists.
 
 Both shells use `TopLevelScaffold`, which saves and restores each tab's state.
 

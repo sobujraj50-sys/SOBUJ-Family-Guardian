@@ -4,8 +4,11 @@
 
 A transparent, consent-based native Android family safety app. Built incrementally in 10 phases.
 
-> **Current status: Phase 01 — Project Foundation.** The app runs and navigates, but no safety engines
-> (location, geofencing, SOS alerts, parental controls) are implemented yet. See [PROJECT_STATUS.md](PROJECT_STATUS.md).
+> **Current status: Phase 02 — Authentication & Family Enrollment.** Sign-in, family creation,
+> QR/code invites with consent, and server-side security rules work. Location, geofencing, SOS alerts
+> and parental controls are not implemented yet. See [PROJECT_STATUS.md](PROJECT_STATUS.md).
+>
+> **Firebase setup:** see [docs/FIREBASE_SETUP.md](docs/FIREBASE_SETUP.md) (free Spark plan).
 
 ## Principles
 
@@ -54,7 +57,7 @@ adb install -r app\build\outputs\apk\debug\app-debug.apk
 
 Or open the folder in Android Studio and press **Run**.
 
-No Firebase project, API key or paid service is needed for Phase 01.
+Without `app/google-services.json` the app builds and shows a "Firebase is not set up" screen. See docs/FIREBASE_SETUP.md.
 
 ## Project structure
 

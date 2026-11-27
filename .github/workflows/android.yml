@@ -48,6 +48,16 @@ jobs:
       - name: Build debug APK
         run: ./gradlew assembleDebug --stacktrace 2>&1 | tee -a build.log
 
+      - name: Report unit test totals
+        if: always()
+        run: |
+          files=$(find app/build/test-results -name 'TEST-*.xml' 2>/dev/null)
+          if [ -n "$files" ]; then
+            tests=$(cat $files | grep -o 'tests="[0-9]*"' | grep -o '[0-9]*' | paste -sd+ | bc)
+            failures=$(cat $files | grep -o 'failures="[0-9]*"' | grep -o '[0-9]*' | paste -sd+ | bc)
+            echo "::notice title=Unit tests::${tests} tests, ${failures} failures"
+          fi
+
       # Surfaces compiler and test errors on the run page, readable without opening the logs.
       - name: Report build errors
         if: failure()
@@ -98,6 +108,12 @@ jobs:
 
       - name: Run security rules tests in the emulator
         run: npx -y firebase-tools@13 emulators:exec --only database --project demo-guardian "npm test" 2>&1 | tee rules.log
+
+      - name: Report rules test totals
+        if: always()
+        run: |
+          summary=$(grep -E "^# (tests|pass|fail)" rules.log | tr '\n' ' ')
+          echo "::notice title=Security rules tests::${summary:-no summary found}"
 
       - name: Report rules test failures
         if: failure()
