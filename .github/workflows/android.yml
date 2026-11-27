@@ -2,7 +2,7 @@ name: Android CI
 
 on:
   push:
-    branches: [ main ]
+    branches: [ '**' ]
   pull_request:
   workflow_dispatch:
 
@@ -28,13 +28,35 @@ jobs:
       - name: Make gradlew executable
         run: chmod +x gradlew
 
+      # Optional: add the repository secret GOOGLE_SERVICES_JSON (the file's full contents)
+      # to build an APK connected to your Firebase project. Without it the APK shows
+      # "Firebase is not set up". The file is never committed.
+      - name: Provide google-services.json
+        env:
+          GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
+        run: |
+          if [ -n "$GOOGLE_SERVICES_JSON" ]; then
+            printf '%s' "$GOOGLE_SERVICES_JSON" > app/google-services.json
+            echo "Firebase config provided."
+          else
+            echo "::notice title=Firebase not configured::No GOOGLE_SERVICES_JSON secret. The APK will show the Firebase setup screen."
+          fi
+
       - name: Run unit tests
-        run: ./gradlew testDebugUnitTest --stacktrace
+        run: ./gradlew testDebugUnitTest --stacktrace 2>&1 | tee -a build.log
 
       - name: Build debug APK
-        run: ./gradlew assembleDebug --stacktrace
+        run: ./gradlew assembleDebug --stacktrace 2>&1 | tee -a build.log
+
+      # Surfaces compiler and test errors on the run page, readable without opening the logs.
+      - name: Report build errors
+        if: failure()
+        run: |
+          msg=$(grep -E "^e: |error:|What went wrong|FAILED|Exception|AssertionError|expected:" build.log | grep -v "^\s*at " | head -60 | sed 's/%/%25/g' | sed ':a;N;$!ba;s/\n/%0A/g')
+          echo "::error title=Gradle failure::${msg}"
 
       - name: Upload debug APK
+        if: success()
         uses: actions/upload-artifact@v4
         with:
           name: app-debug-apk
@@ -48,3 +70,37 @@ jobs:
           name: test-reports
           path: app/build/reports/tests/
           if-no-files-found: ignore
+
+  security-rules:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: firebase
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17 (for the database emulator)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install test dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Run security rules tests in the emulator
+        run: npx -y firebase-tools@13 emulators:exec --only database --project demo-guardian "npm test" 2>&1 | tee rules.log
+
+      - name: Report rules test failures
+        if: failure()
+        run: |
+          msg=$(grep -E "not ok|fail|Error|expected|actual" rules.log | head -60 | sed 's/%/%25/g' | sed ':a;N;$!ba;s/\n/%0A/g')
+          echo "::error title=Security rules tests failed::${msg}"

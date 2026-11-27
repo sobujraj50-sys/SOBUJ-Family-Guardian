@@ -86,24 +86,6 @@ fun EmptyStateCard(title: String, body: String, modifier: Modifier = Modifier) {
     }
 }
 
-/** Always-visible marker that the app is in development preview with no real data. */
-@Composable
-fun PreviewModeBanner(modifier: Modifier = Modifier) {
-    val extended = GuardianTheme.extendedColors
-    Surface(
-        modifier = modifier,
-        shape = RoundedCornerShape(50),
-        color = extended.warningContainer,
-        contentColor = extended.onWarningContainer,
-    ) {
-        Text(
-            text = stringResource(R.string.preview_banner),
-            style = MaterialTheme.typography.labelLarge,
-            modifier = Modifier.padding(horizontal = 14.dp, vertical = 6.dp),
-        )
-    }
-}
-
 @Composable
 fun PhaseBadge(phase: Int, modifier: Modifier = Modifier) {
     Surface(
@@ -149,7 +131,6 @@ fun PlannedTile(@StringRes titleRes: Int, phase: Int, modifier: Modifier = Modif
 private fun ComponentsPreview() {
     FamilyGuardianTheme {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            PreviewModeBanner()
             StatusCard(title = "Preview title", body = "Preview body text", tone = StatusTone.INFO)
             StatusCard(title = "Preview warning", body = "Preview body text", tone = StatusTone.WARNING)
             PlannedTile(titleRes = R.string.feature_live_map, phase = 3)

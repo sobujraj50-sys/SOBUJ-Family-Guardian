@@ -32,7 +32,7 @@ private val memberDestinations = listOf(
 )
 
 @Composable
-fun MemberShell(onExitPreview: () -> Unit) {
+fun MemberShell() {
     TopLevelScaffold(destinations = memberDestinations) { navController ->
         composable(MemberRoutes.HOME) {
             MemberHomeScreen(onOpenSos = { navController.navigateToTopLevel(MemberRoutes.SOS) })
@@ -52,6 +52,6 @@ fun MemberShell(onExitPreview: () -> Unit) {
             )
         }
         composable(MemberRoutes.SOS) { SosScreen() }
-        composable(MemberRoutes.PROFILE) { SettingsScreen(onExitPreview = onExitPreview) }
+        composable(MemberRoutes.PROFILE) { SettingsScreen() }
     }
 }

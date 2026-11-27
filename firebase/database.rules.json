@@ -1,0 +1,65 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+
+    "users": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid",
+        ".validate": "newData.hasChildren(['displayName', 'createdAt'])",
+        "displayName": { ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 40" },
+        "createdAt": { ".validate": "newData.isNumber() && (data.exists() ? newData.val() === data.val() : newData.val() === now)" },
+        "familyId": { ".validate": "newData.isString() && newData.parent().parent().parent().child('familyMembers').child(newData.val()).child($uid).exists()" },
+        "$other": { ".validate": false }
+      }
+    },
+
+    "families": {
+      "$familyId": {
+        ".read": "auth != null && root.child('familyMembers').child($familyId).child(auth.uid).exists()",
+        ".write": "auth != null && ((!data.exists() && newData.child('ownerUid').val() === auth.uid && newData.parent().parent().child('familyMembers').child($familyId).child(auth.uid).child('role').val() === 'guardian') || (data.exists() && newData.exists() && root.child('familyMembers').child($familyId).child(auth.uid).child('role').val() === 'guardian'))",
+        ".validate": "newData.hasChildren(['name', 'ownerUid', 'createdAt'])",
+        "name": { ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 60" },
+        "ownerUid": { ".validate": "newData.isString() && (!data.exists() || newData.val() === data.val())" },
+        "createdAt": { ".validate": "newData.isNumber() && (data.exists() ? newData.val() === data.val() : newData.val() === now)" },
+        "$other": { ".validate": false }
+      }
+    },
+
+    "familyMembers": {
+      "$familyId": {
+        ".read": "auth != null && data.child(auth.uid).exists()",
+        "$uid": {
+          ".write": "auth != null && ((!data.exists() && newData.exists() && $uid === auth.uid && ((newData.child('role').val() === 'guardian' && !root.child('families').child($familyId).exists() && newData.parent().parent().parent().child('families').child($familyId).child('ownerUid').val() === auth.uid) || (newData.child('inviteCode').isString() && root.child('invites').child(newData.child('inviteCode').val()).child('familyId').val() === $familyId && root.child('invites').child(newData.child('inviteCode').val()).child('role').val() === newData.child('role').val() && root.child('invites').child(newData.child('inviteCode').val()).child('expiresAt').val() > now && !root.child('invites').child(newData.child('inviteCode').val()).child('usedBy').exists() && newData.parent().parent().parent().child('invites').child(newData.child('inviteCode').val()).child('usedBy').val() === auth.uid))) || (data.exists() && !newData.exists() && (($uid === auth.uid && data.child('role').val() !== 'guardian') || ($uid !== auth.uid && data.child('role').val() === 'member' && root.child('familyMembers').child($familyId).child(auth.uid).child('role').val() === 'guardian'))))",
+          ".validate": "newData.hasChildren(['role', 'displayName', 'joinedAt']) && (newData.child('role').val() !== 'member' || newData.hasChildren(['consentVersion', 'consentAcceptedAt', 'inviteCode']))",
+          "role": { ".validate": "newData.val() === 'guardian' || newData.val() === 'member'" },
+          "displayName": { ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 40" },
+          "joinedAt": { ".validate": "newData.val() === now" },
+          "inviteCode": { ".validate": "newData.isString() && newData.val().matches(/^[A-HJ-NP-Z2-9]{8}$/)" },
+          "consentVersion": { ".validate": "newData.isNumber() && newData.val() >= 1" },
+          "consentAcceptedAt": { ".validate": "newData.val() === now" },
+          "$other": { ".validate": false }
+        }
+      }
+    },
+
+    "invites": {
+      "$code": {
+        ".read": "auth != null",
+        ".write": "auth != null && ((!data.exists() && newData.exists() && newData.child('createdBy').val() === auth.uid && newData.child('familyId').isString() && root.child('familyMembers').child(newData.child('familyId').val()).child(auth.uid).child('role').val() === 'guardian' && !newData.child('usedBy').exists()) || (data.exists() && newData.exists() && !data.child('usedBy').exists() && data.child('expiresAt').val() > now && newData.child('usedBy').val() === auth.uid && newData.child('familyId').val() === data.child('familyId').val() && newData.child('familyName').val() === data.child('familyName').val() && newData.child('role').val() === data.child('role').val() && newData.child('createdBy').val() === data.child('createdBy').val() && newData.child('createdByName').val() === data.child('createdByName').val() && newData.child('expiresAt').val() === data.child('expiresAt').val() && newData.child('createdAt').val() === data.child('createdAt').val() && newData.parent().parent().child('familyMembers').child(data.child('familyId').val()).child(auth.uid).exists()) || (data.exists() && !newData.exists() && root.child('familyMembers').child(data.child('familyId').val()).child(auth.uid).child('role').val() === 'guardian'))",
+        ".validate": "$code.matches(/^[A-HJ-NP-Z2-9]{8}$/) && newData.hasChildren(['familyId', 'familyName', 'role', 'createdBy', 'createdByName', 'createdAt', 'expiresAt'])",
+        "familyId": { ".validate": "newData.isString()" },
+        "familyName": { ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 60" },
+        "role": { ".validate": "newData.val() === 'guardian' || newData.val() === 'member'" },
+        "createdBy": { ".validate": "newData.isString()" },
+        "createdByName": { ".validate": "newData.isString() && newData.val().length <= 40" },
+        "createdAt": { ".validate": "newData.isNumber() && (data.exists() ? newData.val() === data.val() : newData.val() === now)" },
+        "expiresAt": { ".validate": "newData.isNumber() && (data.exists() ? newData.val() === data.val() : (newData.val() > now && newData.val() <= now + 86400000))" },
+        "usedBy": { ".validate": "newData.val() === auth.uid" },
+        "usedAt": { ".validate": "newData.val() === now" },
+        "$other": { ".validate": false }
+      }
+    }
+  }
+}

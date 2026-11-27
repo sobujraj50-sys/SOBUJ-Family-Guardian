@@ -6,6 +6,14 @@ plugins {
     alias(libs.plugins.hilt)
 }
 
+// Firebase is optional at build time: without app/google-services.json the app still builds
+// and shows a "Firebase not set up" screen. The file is never committed (see .gitignore).
+val hasGoogleServicesJson = file("google-services.json").exists()
+if (hasGoogleServicesJson) {
+    apply(plugin = "com.google.gms.google-services")
+}
+val useFirebaseEmulator = providers.gradleProperty("guardian.useEmulator").orNull == "true"
+
 android {
     namespace = "com.sobuj.familyguardian"
     compileSdk = 35
@@ -14,15 +22,16 @@ android {
         applicationId = "com.sobuj.familyguardian"
         minSdk = 26
         targetSdk = 35
-        versionCode = 1
-        versionName = "0.1.0-phase01"
+        versionCode = 2
+        versionName = "0.2.0-phase02"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables { useSupportLibrary = true }
+        buildConfigField("boolean", "USE_FIREBASE_EMULATOR", useFirebaseEmulator.toString())
     }
 
     buildTypes {
         debug {
-            applicationIdSuffix = ".debug"
+            // No applicationIdSuffix: one Firebase Android app registration covers debug and release.
             versionNameSuffix = "-debug"
         }
         release {
@@ -71,6 +80,13 @@ dependencies {
     implementation(libs.androidx.navigation.compose)
     implementation(libs.androidx.hilt.navigation.compose)
     implementation(libs.androidx.datastore.preferences)
+
+    implementation(platform(libs.firebase.bom))
+    implementation(libs.firebase.auth)
+    implementation(libs.firebase.database)
+    implementation(libs.kotlinx.coroutines.play.services)
+    implementation(libs.play.services.code.scanner)
+    implementation(libs.zxing.core)
 
     implementation(libs.hilt.android)
     ksp(libs.hilt.compiler)

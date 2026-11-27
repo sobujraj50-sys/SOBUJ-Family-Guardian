@@ -20,13 +20,18 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Card
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -38,19 +43,28 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.sobuj.familyguardian.BuildConfig
 import com.sobuj.familyguardian.R
 import com.sobuj.familyguardian.core.designsystem.component.SectionHeader
+import com.sobuj.familyguardian.core.model.AppError
 import com.sobuj.familyguardian.core.model.ThemeMode
+import com.sobuj.familyguardian.core.model.UserRole
+import com.sobuj.familyguardian.feature.common.ErrorBanner
+import com.sobuj.familyguardian.feature.common.labelRes
 
 @Composable
 fun SettingsScreen(
-    onExitPreview: () -> Unit,
     modifier: Modifier = Modifier,
     viewModel: SettingsViewModel = hiltViewModel(),
 ) {
     val themeMode by viewModel.themeMode.collectAsStateWithLifecycle()
+    val account by viewModel.account.collectAsStateWithLifecycle()
+    val error by viewModel.error.collectAsStateWithLifecycle()
     SettingsContent(
         themeMode = themeMode,
+        account = account,
+        error = error,
         onThemeSelected = viewModel::onThemeSelected,
-        onExitPreview = onExitPreview,
+        onSignOut = viewModel::signOut,
+        onLeaveFamily = viewModel::leaveFamily,
+        onDismissError = viewModel::dismissError,
         modifier = modifier,
     )
 }
@@ -58,11 +72,16 @@ fun SettingsScreen(
 @Composable
 internal fun SettingsContent(
     themeMode: ThemeMode,
+    account: AccountUiState,
+    error: AppError?,
     onThemeSelected: (ThemeMode) -> Unit,
-    onExitPreview: () -> Unit,
+    onSignOut: () -> Unit,
+    onLeaveFamily: () -> Unit,
+    onDismissError: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
+    var confirmLeave by remember { mutableStateOf(false) }
 
     Column(
         modifier = modifier
@@ -75,6 +94,34 @@ internal fun SettingsContent(
             text = stringResource(R.string.settings_title),
             style = MaterialTheme.typography.headlineSmall,
         )
+
+        error?.let { ErrorBanner(error = it, onDismiss = onDismissError) }
+
+        SectionHeader(stringResource(R.string.settings_account))
+        Card(modifier = Modifier.fillMaxWidth()) {
+            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(
+                    text = stringResource(R.string.settings_signed_in_as, account.email),
+                    style = MaterialTheme.typography.bodyMedium,
+                )
+                account.role?.let { role ->
+                    Text(
+                        text = stringResource(role.labelRes()),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+                OutlinedButton(onClick = onSignOut) { Text(stringResource(R.string.settings_sign_out)) }
+                if (account.role == UserRole.FAMILY_MEMBER) {
+                    TextButton(onClick = { confirmLeave = true }) {
+                        Text(
+                            stringResource(R.string.settings_leave_family),
+                            color = MaterialTheme.colorScheme.error,
+                        )
+                    }
+                }
+            }
+        }
 
         SectionHeader(stringResource(R.string.settings_theme))
         Card(modifier = Modifier.fillMaxWidth()) {
@@ -137,10 +184,23 @@ internal fun SettingsContent(
                 )
             }
         }
+    }
 
-        OutlinedButton(onClick = onExitPreview, modifier = Modifier.fillMaxWidth()) {
-            Text(stringResource(R.string.settings_exit_preview))
-        }
+    if (confirmLeave) {
+        AlertDialog(
+            onDismissRequest = { confirmLeave = false },
+            title = { Text(stringResource(R.string.leave_title)) },
+            text = { Text(stringResource(R.string.leave_body)) },
+            confirmButton = {
+                TextButton(onClick = {
+                    confirmLeave = false
+                    onLeaveFamily()
+                }) { Text(stringResource(R.string.confirm_leave)) }
+            },
+            dismissButton = {
+                TextButton(onClick = { confirmLeave = false }) { Text(stringResource(R.string.cancel)) }
+            },
+        )
     }
 }
 

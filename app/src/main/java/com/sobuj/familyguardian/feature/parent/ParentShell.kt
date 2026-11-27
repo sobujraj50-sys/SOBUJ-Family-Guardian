@@ -31,7 +31,7 @@ private val parentDestinations = listOf(
 )
 
 @Composable
-fun ParentShell(onExitPreview: () -> Unit) {
+fun ParentShell() {
     TopLevelScaffold(destinations = parentDestinations) {
         composable(ParentRoutes.HOME) { ParentHomeScreen() }
         composable(ParentRoutes.MAP) {
@@ -55,6 +55,6 @@ fun ParentShell(onExitPreview: () -> Unit) {
                 phase = 4,
             )
         }
-        composable(ParentRoutes.SETTINGS) { SettingsScreen(onExitPreview = onExitPreview) }
+        composable(ParentRoutes.SETTINGS) { SettingsScreen() }
     }
 }

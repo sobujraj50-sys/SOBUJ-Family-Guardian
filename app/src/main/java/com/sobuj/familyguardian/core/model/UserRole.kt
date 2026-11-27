@@ -1,12 +1,17 @@
 package com.sobuj.familyguardian.core.model
 
 /**
- * Role of the person using this device.
+ * Role of a person inside a family. Assigned by server-validated enrollment:
+ * the family creator becomes GUARDIAN; everyone else joins through an invite.
  *
- * In Phase 01 the role is chosen on a clearly labeled preview screen.
- * From Phase 02 it is assigned by server-validated family enrollment.
+ * [storageKey] is the value stored in the database and checked by security rules.
  */
-enum class UserRole {
-    GUARDIAN,
-    FAMILY_MEMBER,
+enum class UserRole(val storageKey: String) {
+    GUARDIAN("guardian"),
+    FAMILY_MEMBER("member"),
+    ;
+
+    companion object {
+        fun fromStorageKey(key: String?): UserRole? = entries.firstOrNull { it.storageKey == key }
+    }
 }
