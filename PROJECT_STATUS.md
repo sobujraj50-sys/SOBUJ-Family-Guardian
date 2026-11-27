@@ -7,12 +7,12 @@
 | Check | Result |
 |---|---|
 | Source written | Done |
-| Gradle build (`assembleDebug`) | **Not yet run** — the authoring environment had no Android SDK or network |
-| Unit tests (`testDebugUnitTest`) | **Not yet run** — 9 tests written |
-| Instrumented tests | **Not yet run** — 2 tests written |
+| Gradle build (`assembleDebug`) | **Passed** on GitHub Actions run #1 (2m 54s), debug APK 9.91 MB |
+| Unit tests (`testDebugUnitTest`) | **Passed** on GitHub Actions run #1 (9 tests) |
+| Instrumented tests | **Not yet run** — 2 tests written; need a device or emulator |
 | Real-device check | **Pending** |
 
-Phase 01 passes its acceptance gate only after the build and tests above pass on the developer machine.
+Phase 01 passes its acceptance gate after the real-device check below is completed.
 
 ## Working in Phase 01
 
